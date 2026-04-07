@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#f8fafc">
+    <title>TARGETS GII RMK-13 (2026-2030)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Base touch optimizations */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Custom range slider styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+            touch-action: none; /* Halang skrin tertatal apabila menggerakkan slider di telefon */
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 3px solid;
+        }
+        input[type=range]::-webkit-slider-thumb:active {
+            transform: scale(1.25);
+            box-shadow: 0 0 0 4px rgba(255,255,255,0.4);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 5px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 3px;
+        }
+        
+        /* Colorful Slider Thumbs */
+        .slider-gii::-webkit-slider-thumb { border-color: #3b82f6; }
+        .slider-emerald::-webkit-slider-thumb { border-color: #10b981; }
+        .slider-violet::-webkit-slider-thumb { border-color: #8b5cf6; }
+        .slider-amber::-webkit-slider-thumb { border-color: #f59e0b; }
+        .slider-rose::-webkit-slider-thumb { border-color: #f43f5e; }
+
+        /* GII Slider Specific Track */
+        #slider-gii::-webkit-slider-runnable-track {
+            background: var(--slider-bg, #e2e8f0);
+        }
+        
+        .transition-all-smooth {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Number Input styling */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans text-slate-800 pb-16 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-50 via-slate-50 to-indigo-50/50">
+
+    <!-- Header Logos & Translation -->
+    <header class="glass-panel shadow-sm border-b border-slate-200/60 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-6">
+                <!-- Logos with IDs for dynamic changing -->
+                <img id="logo-mosti" src="https://drive.google.com/thumbnail?id=1aVRSB3Gieryeq6N4GkUEl7e4Z2-fgvbe&sz=w800" alt="MOSTI Logo" class="h-14 md:h-16 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div style="display: none" class="font-bold text-blue-900 border-2 border-blue-900 p-2 text-xs text-center">Gagal memuatkan<br>MOSTI LOGO</div>
+                
+                <div class="h-10 w-px bg-slate-300 hidden md:block"></div>
+                
+                <img id="logo-madani" src="https://drive.google.com/thumbnail?id=1Kw_db0cxUcl8FTMMKrrmg3fy695DXbCI&sz=w800" alt="Malaysia MADANI Logo" class="h-10 md:h-12 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div style="display: none" class="font-bold text-red-600 border-2 border-red-600 p-2 text-xs text-center">Gagal memuatkan<br>MADANI LOGO</div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="btn-lang" class="flex items-center gap-2 bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-700 px-5 py-2.5 rounded-full font-semibold text-sm transition-all border border-slate-200 shadow-sm hover:shadow">
+                    <span id="txt-langBtn" class="flex items-center gap-2"><img src="https://flagcdn.com/gb.svg" class="w-5 h-auto rounded-[2px] shadow-sm" alt="UK"> Switch to English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto space-y-8 px-6 pt-8">
+        
+        <!-- Title Section -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
+            <!-- Decorative background element -->
+            <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-gradient-to-br from-blue-100/40 to-purple-100/40 blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10">
+                <h1 class="text-3xl md:text-4xl font-extrabold flex items-center gap-3">
+                    <div class="p-3 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-md text-white">
+                        <i data-lucide="layout-dashboard" class="w-8 h-8"></i>
+                    </div>
+                    <span id="txt-appTitle" class="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-indigo-600">TARGETS GII RMK-13 (2026-2030)</span>
+                </h1>
+                <p id="txt-appSubtitle" class="text-slate-500 mt-3 text-lg font-medium">Simulasi Ekosistem R&D&C&I menuju Rancangan Malaysia Ketiga Belas (13MP) 2030</p>
+            </div>
+            <div class="mt-6 md:mt-0 flex gap-4 relative z-10">
+                <button id="btn-bau" class="flex items-center gap-2 px-5 py-3 bg-white border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl transition-all font-bold text-sm shadow-sm hover:shadow">
+                    <i data-lucide="history" class="w-4 h-4"></i> <span id="txt-bauBtn">BAU (2022/24)</span>
+                </button>
+                <button id="btn-target" class="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl transition-all font-bold text-sm shadow-md shadow-blue-500/30 hover:shadow-lg hover:shadow-blue-500/40 hover:-translate-y-0.5">
+                    <i data-lucide="rocket" class="w-4 h-4"></i> <span id="txt-targetBtn">Sasaran 2030</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Simulator UI Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left: GII Target Card -->
+            <div class="lg:col-span-1">
+                <div id="gii-card" class="rounded-3xl p-8 shadow-lg border-2 flex flex-col h-full transition-all-smooth relative overflow-hidden">
+                    <!-- Dynamic glow background injected via JS -->
+                    
+                    <div class="flex items-center justify-between mb-4 relative z-10">
+                        <h2 id="gii-title" class="text-lg font-bold flex items-center gap-2">
+                            <i data-lucide="trophy" class="w-6 h-6"></i>
+                            <span id="txt-ind5Title">Indikator 5: Kedudukan GII</span>
+                        </h2>
+                        <div id="gii-award-bg" class="p-2 rounded-full bg-slate-100/50 backdrop-blur-sm">
+                            <i id="gii-award-icon" data-lucide="medal" class="w-7 h-7"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 flex flex-col justify-center items-center py-8 relative z-10">
+                        <p id="gii-subtitle" class="text-sm font-bold uppercase tracking-widest mb-3 opacity-80">
+                            <span id="txt-predictedRank">Ramalan Kedudukan</span>
+                        </p>
+                        <div class="text-[5rem] leading-none font-extrabold flex items-baseline gap-2 tracking-tight drop-shadow-md">
+                            <span id="val-gii">33</span>
+                            <span id="gii-total" class="text-2xl font-semibold opacity-60">/ 139</span>
+                        </div>
+                        
+                        <div id="gii-badge" class="hidden mt-6 inline-flex items-center gap-2 bg-white/25 border border-white/40 px-4 py-1.5 rounded-full text-sm font-bold text-white shadow-lg backdrop-blur-md transform hover:scale-105 transition-transform cursor-default">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-yellow-300"></i> <span id="txt-targetReachedMsg">Sasaran TOP 20 Dicapai!</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto pt-6 border-t border-current/10 relative z-10">
+                        <label id="gii-slider-label" class="block text-xs font-bold uppercase tracking-wider mb-4 opacity-90">
+                            <span id="txt-sliderLabel">Simulasi Kedudukan</span>
+                        </label>
+                        <div class="flex items-center gap-4 bg-black/5 p-3 rounded-2xl backdrop-blur-sm">
+                            <input type="range" id="slider-gii" min="1" max="60" value="33" class="slider-gii flex-1 h-2.5 rounded-full appearance-none cursor-pointer focus:outline-none shadow-inner" />
+                            <input type="number" id="input-gii" min="1" max="60" step="1" value="33" class="w-16 px-2 py-1.5 text-base border-2 border-transparent rounded-xl focus:outline-none focus:ring-2 focus:ring-white/50 text-center font-black text-slate-800 bg-white shadow-sm" />
+                        </div>
+                        <div id="gii-slider-text" class="flex justify-between text-[10px] uppercase font-bold mt-3 opacity-70 px-1">
+                            <span id="txt-top1">Top 1 (Terbaik)</span>
+                            <span id="txt-bauRank">K.33 (BAU)</span>
+                            <span id="txt-weak60">60 (Lemah)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Indicators 1-4 -->
+            <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-5">
+                
+                <!-- Indicator 1: GERD (Emerald) -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 flex flex-col hover:shadow-md hover:border-emerald-200 transition-all group">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="p-3 bg-emerald-100 text-emerald-600 rounded-2xl group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                            <i data-lucide="banknote" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-700 text-sm flex-1 leading-snug" id="txt-ind1">Indikator 1: GERD berbanding KDNK</h3>
+                    </div>
+                    <div class="flex items-end justify-between mb-5">
+                        <div>
+                            <span id="val-gerd" class="text-4xl font-black text-slate-800 tracking-tight">1.01</span>
+                            <span class="text-slate-400 font-bold ml-1">%</span>
+                        </div>
+                        <div class="text-right text-xs font-semibold bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                            <div class="text-slate-500 mb-0.5"><span class="txt-base">Base:</span> <span class="text-slate-700">1.01%</span></div>
+                            <div id="target-lbl-gerd"><span class="txt-target">Sasaran:</span> <span class="text-slate-700">2.50%</span></div>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="flex items-center gap-4">
+                            <input type="range" id="slider-gerd" min="0" max="4" step="0.01" value="1.01" class="slider-emerald flex-1" />
+                            <input type="number" id="input-gerd" min="0" max="4" step="0.01" value="1.01" class="w-20 px-2 py-1.5 text-base md:text-sm border-2 border-slate-100 rounded-xl focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 text-center font-bold text-slate-700 bg-slate-50 transition-all" />
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full mt-4 overflow-hidden flex relative shadow-inner">
+                            <div id="prog-gerd" class="h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                            <div class="absolute top-0 bottom-0 w-1 bg-slate-800/20 z-10" style="left: 62.5%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicator 2: BERD (Violet) -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 flex flex-col hover:shadow-md hover:border-violet-200 transition-all group">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="p-3 bg-violet-100 text-violet-600 rounded-2xl group-hover:bg-violet-500 group-hover:text-white transition-colors">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-700 text-sm flex-1 leading-snug" id="txt-ind2">Indikator 2: BERD berbanding GERD</h3>
+                    </div>
+                    <div class="flex items-end justify-between mb-5">
+                        <div>
+                            <span id="val-berd" class="text-4xl font-black text-slate-800 tracking-tight">51.37</span>
+                            <span class="text-slate-400 font-bold ml-1">%</span>
+                        </div>
+                        <div class="text-right text-xs font-semibold bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                            <div class="text-slate-500 mb-0.5"><span class="txt-base">Base:</span> <span class="text-slate-700">51.37%</span></div>
+                            <div id="target-lbl-berd"><span class="txt-target">Sasaran:</span> <span class="text-slate-700">70.00%</span></div>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="flex items-center gap-4">
+                            <input type="range" id="slider-berd" min="20" max="100" step="0.1" value="51.37" class="slider-violet flex-1" />
+                            <input type="number" id="input-berd" min="20" max="100" step="0.1" value="51.37" class="w-20 px-2 py-1.5 text-base md:text-sm border-2 border-slate-100 rounded-xl focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 text-center font-bold text-slate-700 bg-slate-50 transition-all" />
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full mt-4 overflow-hidden flex relative shadow-inner">
+                            <div id="prog-berd" class="h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                            <div class="absolute top-0 bottom-0 w-1 bg-slate-800/20 z-10" style="left: 62.5%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicator 3: Exp Dev (Amber) -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 flex flex-col hover:shadow-md hover:border-amber-200 transition-all group">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="p-3 bg-amber-100 text-amber-600 rounded-2xl group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                            <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-700 text-sm flex-1 leading-snug" id="txt-ind3">Indikator 3: Perbelanjaan Penyelidikan (Exp. Dev)</h3>
+                    </div>
+                    <div class="flex items-end justify-between mb-5">
+                        <div>
+                            <span id="val-expDev" class="text-4xl font-black text-slate-800 tracking-tight">60.97</span>
+                            <span class="text-slate-400 font-bold ml-1">%</span>
+                        </div>
+                        <div class="text-right text-xs font-semibold bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                            <div class="text-slate-500 mb-0.5"><span class="txt-base">Base:</span> <span class="text-slate-700">60.97%</span></div>
+                            <div id="target-lbl-expDev"><span class="txt-target">Sasaran:</span> <span class="text-slate-700">70.00%</span></div>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="flex items-center gap-4">
+                            <input type="range" id="slider-expDev" min="30" max="100" step="0.1" value="60.97" class="slider-amber flex-1" />
+                            <input type="number" id="input-expDev" min="30" max="100" step="0.1" value="60.97" class="w-20 px-2 py-1.5 text-base md:text-sm border-2 border-slate-100 rounded-xl focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 text-center font-bold text-slate-700 bg-slate-50 transition-all" />
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full mt-4 overflow-hidden flex relative shadow-inner">
+                            <div id="prog-expDev" class="h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                            <div class="absolute top-0 bottom-0 w-1 bg-slate-800/20 z-10" style="left: 57.14%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicator 4: Patents (Rose) -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 flex flex-col hover:shadow-md hover:border-rose-200 transition-all group">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="p-3 bg-rose-100 text-rose-600 rounded-2xl group-hover:bg-rose-500 group-hover:text-white transition-colors">
+                            <i data-lucide="file-badge" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-700 text-sm flex-1 leading-snug" id="txt-ind4">Indikator 4: Permohonan Paten Warganegara</h3>
+                    </div>
+                    <div class="flex items-end justify-between mb-5">
+                        <div>
+                            <span id="val-patents" class="text-4xl font-black text-slate-800 tracking-tight">993</span>
+                        </div>
+                        <div class="text-right text-xs font-semibold bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                            <div class="text-slate-500 mb-0.5"><span class="txt-base">Base:</span> <span class="text-slate-700">993</span></div>
+                            <div id="target-lbl-patents"><span class="txt-target">Sasaran:</span> <span class="text-slate-700">2000</span></div>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="flex items-center gap-4">
+                            <input type="range" id="slider-patents" min="500" max="3000" step="1" value="993" class="slider-rose flex-1" />
+                            <input type="number" id="input-patents" min="500" max="3000" step="1" value="993" class="w-20 px-2 py-1.5 text-base md:text-sm border-2 border-slate-100 rounded-xl focus:outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100 text-center font-bold text-slate-700 bg-slate-50 transition-all" />
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full mt-4 overflow-hidden flex relative shadow-inner">
+                            <div id="prog-patents" class="h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                            <div class="absolute top-0 bottom-0 w-1 bg-slate-800/20 z-10" style="left: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Chart Section -->
+        <div class="w-full overflow-x-auto bg-white rounded-3xl shadow-sm border border-slate-100 p-8 relative">
+            <h3 id="txt-chartTitle" class="text-2xl font-bold text-slate-800 mb-6 text-center">Prestasi & Sasaran Kedudukan GII (2019 - 2030)</h3>
+            <div class="min-w-[700px] relative" id="chart-container">
+                <!-- SVG dynamically rendered here -->
+            </div>
+            <div class="flex justify-center items-center gap-8 mt-6">
+                <div class="flex items-center gap-3"><div class="w-6 h-1.5 bg-violet-600 rounded-full shadow-sm"></div><span class="text-sm font-bold text-slate-600" id="txt-chartLegendHistory">Rekod Sebenar</span></div>
+                <div class="flex items-center gap-3"><div class="w-6 h-1.5 bg-cyan-400 rounded-full border-none shadow-sm shadow-cyan-200" style="border-style: dashed;"></div><span class="text-sm font-bold text-slate-600" id="txt-chartLegendTarget">Sasaran Dinamik</span></div>
+            </div>
+        </div>
+
+        <!-- Impacts Section -->
+        <div class="bg-gradient-to-b from-white to-slate-50 rounded-3xl shadow-sm border border-slate-100 p-8 md:p-12">
+            <div class="text-center mb-10">
+                <h2 id="txt-impactTitle" class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-3 tracking-tight">Penerangan Perubahan Berdasarkan Sasaran</h2>
+                <p id="txt-impactSubtitle" class="text-lg text-slate-500 font-medium">Pilih kedudukan sasaran di bawah untuk melihat impak sosio-ekonomi yang dijangkakan.</p>
+            </div>
+
+            <!-- Impact Selector Buttons -->
+            <div class="flex flex-wrap justify-center gap-5 mb-12" id="impact-buttons">
+                <!-- Buttons rendered via JS -->
+            </div>
+
+            <!-- Impact Details View -->
+            <div class="max-w-4xl mx-auto">
+                <div id="impact-detail-card" class="p-8 md:p-10 rounded-3xl border-l-[10px] transition-all duration-500 bg-blue-50/80 border-blue-500 shadow-xl shadow-blue-100/50 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-10 opacity-10 transform translate-x-4 -translate-y-4 pointer-events-none">
+                        <span id="impact-icon-bg" class="text-9xl filter blur-sm">🚀</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-5 mb-8 relative z-10">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm">
+                            <span id="impact-icon" class="text-4xl">🚀</span>
+                        </div>
+                        <h3 id="impact-detail-title" class="text-2xl md:text-3xl font-extrabold text-slate-800 tracking-tight">
+                            Pengukuhan Asas Inovasi Negara
+                        </h3>
+                    </div>
+                    <p id="txt-impactReached" class="font-bold text-slate-700/80 mb-5 uppercase tracking-wider text-sm relative z-10">Apabila sasaran ini dicapai:</p>
+                    <ul id="impact-list" class="space-y-5 relative z-10">
+                        <!-- List rendered via JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN SCRIPT -->
+    <script>
+        // --- 1. CONFIG & DATA ---
+        lucide.createIcons();
+        
+        let currentLang = 'ms';
+        let selectedImpactRank = 30; // Auto-synced with state.giiRank
+
+        const BASELINE = { gerd: 1.01, berd: 51.37, expDev: 60.97, patents: 993, giiRank: 33 };
+        const TARGET = { gerd: 2.50, berd: 70.00, expDev: 70.00, patents: 2000, giiRank: 20 };
+
+        let state = { ...BASELINE };
+
+        const historyData = [
+            { year: 2019, rank: 35 }, { year: 2020, rank: 33 }, { year: 2021, rank: 36 },
+            { year: 2022, rank: 36 }, { year: 2023, rank: 36 }, { year: 2024, rank: 33 }
+        ];
+
+        const dict = {
+            ms: {
+                toggleLang: '<img src="https://flagcdn.com/gb.svg" class="w-5 h-auto rounded-[2px] shadow-sm" alt="UK"> Switch to English', appTitle: "TARGETS GII RMK-13 (2026-2030)", appSubtitle: "Simulasi Ekosistem R&D&C&I menuju Rancangan Malaysia Ketiga Belas (13MP) 2030",
+                bauBtn: "BAU (2022/24)", targetBtn: "Sasaran 2030", ind5Title: "Indikator 5: Kedudukan GII", predictedRank: "Ramalan Kedudukan",
+                targetReachedMsg: "Sasaran TOP 20 Dicapai!", sliderLabel: "Simulasi Kedudukan",
+                top1: "Top 1 (Terbaik)", bauRank: "K.33 (BAU)", weak60: "60 (Lemah)",
+                ind1: "Indikator 1: GERD berbanding KDNK", ind2: "Indikator 2: BERD berbanding GERD", ind3: "Indikator 3: Perbelanjaan Penyelidikan (Exp. Dev)", ind4: "Indikator 4: Permohonan Paten Warganegara",
+                base: "Base:", target: "Sasaran:", chartTitle: "Prestasi & Sasaran Kedudukan GII Dinamik (2019 - 2030)",
+                chartLegendHistory: "Rekod Sebenar", chartLegendTarget: "Sasaran Dinamik",
+                impactTitle: "Penerangan Perubahan Berdasarkan Sasaran", impactSubtitle: "Pilih kedudukan sasaran di bawah untuk melihat impak sosio-ekonomi yang dijangkakan.",
+                rankPrefix: "Kedudukan", impactReached: "Apabila sasaran ini dicapai:"
+            },
+            en: {
+                toggleLang: '<img src="https://flagcdn.com/my.svg" class="w-5 h-auto rounded-[2px] shadow-sm" alt="MY"> Tukar ke Bahasa Melayu', appTitle: "13MP GII TARGETS (2026-2030)", appSubtitle: "R&D&C&I Ecosystem Simulation towards the Thirteenth Malaysia Plan (13MP) 2030",
+                bauBtn: "BAU (2022/24)", targetBtn: "2030 Target", ind5Title: "Indicator 5: GII Ranking", predictedRank: "Predicted Ranking",
+                targetReachedMsg: "TOP 20 Target Achieved!", sliderLabel: "Ranking Simulation",
+                top1: "Top 1 (Best)", bauRank: "Rank 33 (BAU)", weak60: "60 (Weak)",
+                ind1: "Indicator 1: GERD to GDP", ind2: "Indicator 2: BERD to GERD", ind3: "Indicator 3: Research Expenditure (Exp. Dev)", ind4: "Indicator 4: Citizen Patent Applications",
+                base: "Base:", target: "Target:", chartTitle: "Dynamic GII Ranking Performance & Targets (2019 - 2030)",
+                chartLegendHistory: "Actual Record", chartLegendTarget: "Dynamic Target",
+                impactTitle: "Anticipated Changes by Target", impactSubtitle: "Select a target ranking below to view the expected socio-economic impacts.",
+                rankPrefix: "Top", impactReached: "When this target is achieved:"
+            }
+        };
+
+        const impactsData = {
+            30: { theme: "blue", icon: "🚀", title: { ms: "Pengukuhan Asas Inovasi Negara", en: "Strengthening National Innovation Foundation" },
+                  changes: [{ ms: "Peningkatan ketara dalam Pelaburan Langsung Asing (FDI) berteknologi tinggi.", en: "Significant increase in high-tech Foreign Direct Investment (FDI)." }, { ms: "Ekosistem pemula (startup) tempatan yang lebih mampan dan mendapat akses dana global.", en: "A more sustainable local startup ecosystem with access to global funding." }, { ms: "Kerjasama kukuh antara universiti (akademia) dan pihak industri dalam R&D.", en: "Stronger university-industry collaborations in R&D." }] },
+            25: { theme: "purple", icon: "💡", title: { ms: "Peralihan Kepada Negara Pencipta Teknologi", en: "Transition to a Technology-Creating Nation" },
+                  changes: [{ ms: "Malaysia mula mengeksport lebih banyak harta intelek (IP) dan paten buatan tempatan.", en: "Malaysia begins exporting more locally made intellectual properties (IP) and patents." }, { ms: "Penciptaan ribuan peluang pekerjaan berkemahiran tinggi (High-Skilled Jobs).", en: "Creation of thousands of High-Skilled Job opportunities." }, { ms: "Infrastruktur digital bertaraf dunia (5G/6G, pusat data, AI) tersedia secara meluas.", en: "World-class digital infrastructure (5G/6G, data centers, AI) is widely available." }] },
+            20: { theme: "emerald", icon: "🌍", title: { ms: "Peneraju Inovasi Serantau & Global", en: "Regional & Global Innovation Leader" },
+                  changes: [{ ms: "Mencapai status Negara Berpendapatan Tinggi secara rasmi berasaskan ekonomi inovasi.", en: "Officially achieving High-Income Nation status based on the innovation economy." }, { ms: "Fenomena 'Brain Gain' - Bakat hebat dunia dan diaspora Malaysia kembali berkhidmat di negara.", en: "'Brain Gain' phenomenon - World top talents and Malaysian diaspora return to serve the country." }, { ms: "Syarikat tempatan bertaraf unikorn dan decacorn memimpin pasaran teknologi ASEAN.", en: "Local unicorn and decacorn companies leading the ASEAN tech market." }] }
+        };
+
+        // Complete Tailwind class mapping for dynamic colors
+        const themeClasses = {
+            gerd: { base: 'bg-emerald-400', met: 'bg-emerald-500', text: 'text-emerald-600' },
+            berd: { base: 'bg-violet-400', met: 'bg-violet-500', text: 'text-violet-600' },
+            expDev: { base: 'bg-amber-400', met: 'bg-amber-500', text: 'text-amber-600' },
+            patents: { base: 'bg-rose-400', met: 'bg-rose-500', text: 'text-rose-600' }
+        };
+
+        // --- 2. DOM ELEMENTS ---
+        const els = {
+            sliders: {
+                gerd: document.getElementById('slider-gerd'), berd: document.getElementById('slider-berd'),
+                expDev: document.getElementById('slider-expDev'), patents: document.getElementById('slider-patents'),
+                gii: document.getElementById('slider-gii')
+            },
+            numInputs: {
+                gerd: document.getElementById('input-gerd'), berd: document.getElementById('input-berd'),
+                expDev: document.getElementById('input-expDev'), patents: document.getElementById('input-patents'),
+                gii: document.getElementById('input-gii')
+            },
+            values: {
+                gerd: document.getElementById('val-gerd'), berd: document.getElementById('val-berd'),
+                expDev: document.getElementById('val-expDev'), patents: document.getElementById('val-patents'),
+                gii: document.getElementById('val-gii')
+            },
+            progress: {
+                gerd: document.getElementById('prog-gerd'), berd: document.getElementById('prog-berd'),
+                expDev: document.getElementById('prog-expDev'), patents: document.getElementById('prog-patents')
+            },
+            targetLbls: {
+                gerd: document.getElementById('target-lbl-gerd'), berd: document.getElementById('target-lbl-berd'),
+                expDev: document.getElementById('target-lbl-expDev'), patents: document.getElementById('target-lbl-patents')
+            },
+            giiCard: {
+                container: document.getElementById('gii-card'), title: document.getElementById('gii-title'),
+                awardIcon: document.getElementById('gii-award-icon'), awardBg: document.getElementById('gii-award-bg'),
+                subtitle: document.getElementById('gii-subtitle'),
+                total: document.getElementById('gii-total'), badge: document.getElementById('gii-badge'),
+                sliderLabel: document.getElementById('gii-slider-label'), sliderText: document.getElementById('gii-slider-text')
+            }
+        };
+
+        // --- 3. LOGIC FUNCTIONS ---
+        function calculateProgress(inputs) {
+            const p1 = (inputs.gerd - BASELINE.gerd) / (TARGET.gerd - BASELINE.gerd);
+            const p2 = (inputs.berd - BASELINE.berd) / (TARGET.berd - BASELINE.berd);
+            const p3 = (inputs.expDev - BASELINE.expDev) / (TARGET.expDev - BASELINE.expDev);
+            const p4 = (inputs.patents - BASELINE.patents) / (TARGET.patents - BASELINE.patents);
+            return (p1 + p2 + p3 + p4) / 4;
+        }
+
+        function handleInputChange(key, val) {
+            if (val === "") return;
+            let numVal = parseFloat(val);
+            if (isNaN(numVal)) return;
+
+            state[key] = numVal;
+            const progress = calculateProgress(state);
+            let predictedRank = Math.round(BASELINE.giiRank - (13 * progress));
+            state.giiRank = Math.max(1, Math.min(60, predictedRank));
+            
+            updateUI();
+        }
+
+        function handleGiiChange(val) {
+            if (val === "") return;
+            let newRank = parseInt(val);
+            if (isNaN(newRank) || newRank < 1) return;
+
+            state.giiRank = newRank;
+            const requiredProgress = (BASELINE.giiRank - newRank) / 13;
+
+            state.gerd = Math.max(0, Number((BASELINE.gerd + (requiredProgress * (TARGET.gerd - BASELINE.gerd))).toFixed(2)));
+            state.berd = Math.max(0, Number((BASELINE.berd + (requiredProgress * (TARGET.berd - BASELINE.berd))).toFixed(2)));
+            state.expDev = Math.max(0, Number((BASELINE.expDev + (requiredProgress * (TARGET.expDev - BASELINE.expDev))).toFixed(2)));
+            state.patents = Math.max(0, Math.round(BASELINE.patents + (requiredProgress * (TARGET.patents - BASELINE.patents))));
+
+            updateUI();
+        }
+
+        // --- 4. RENDER FUNCTIONS ---
+        function updateUI() {
+            const currentRank = Math.round(state.giiRank);
+            if(currentRank <= 20) selectedImpactRank = 20;
+            else if(currentRank <= 25) selectedImpactRank = 25;
+            else selectedImpactRank = 30;
+
+            // Values
+            els.values.gerd.innerText = state.gerd.toFixed(2);
+            els.values.berd.innerText = state.berd.toFixed(2);
+            els.values.expDev.innerText = state.expDev.toFixed(2);
+            els.values.patents.innerText = Math.round(state.patents);
+            els.values.gii.innerText = Math.round(state.giiRank);
+
+            // Inputs
+            els.sliders.gerd.value = els.numInputs.gerd.value = state.gerd.toFixed(2);
+            els.sliders.berd.value = els.numInputs.berd.value = state.berd.toFixed(2);
+            els.sliders.expDev.value = els.numInputs.expDev.value = state.expDev.toFixed(2);
+            els.sliders.patents.value = els.numInputs.patents.value = Math.round(state.patents);
+            els.sliders.gii.value = els.numInputs.gii.value = Math.round(state.giiRank);
+
+            // Progress Bars & Colors
+            updateProgress('gerd', state.gerd, BASELINE.gerd, TARGET.gerd);
+            updateProgress('berd', state.berd, BASELINE.berd, TARGET.berd);
+            updateProgress('expDev', state.expDev, BASELINE.expDev, TARGET.expDev);
+            updateProgress('patents', state.patents, BASELINE.patents, TARGET.patents);
+
+            // Update GII Card styling (Level Up effect)
+            const isTop20 = currentRank <= 20;
+            const isBase = currentRank <= 33;
+            
+            const sliderPercent = (currentRank / 60) * 100;
+            const activeColor = isTop20 ? '#fcd34d' : '#60a5fa'; // gold / blue
+            const inactiveColor = isTop20 ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.05)';
+            document.documentElement.style.setProperty('--slider-bg', `linear-gradient(to right, ${activeColor} ${sliderPercent}%, ${inactiveColor} ${sliderPercent}%)`);
+
+            if(isTop20) {
+                els.giiCard.container.className = 'rounded-3xl p-8 shadow-2xl shadow-indigo-200/50 border-0 flex flex-col h-full transition-all-smooth relative overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-blue-800 text-white transform hover:-translate-y-1';
+                els.giiCard.title.className = 'text-lg font-black flex items-center gap-2 text-white';
+                els.giiCard.awardIcon.classList.replace('text-slate-400', 'text-yellow-300');
+                els.giiCard.awardBg.className = 'p-2 rounded-full bg-white/20 backdrop-blur-md shadow-inner';
+                els.giiCard.subtitle.className = 'text-sm font-bold uppercase tracking-widest mb-3 text-indigo-200';
+                els.giiCard.total.className = 'text-2xl font-semibold opacity-80 text-indigo-200';
+                els.giiCard.badge.classList.remove('hidden');
+                els.giiCard.sliderLabel.className = 'block text-xs font-bold uppercase tracking-wider mb-4 text-white opacity-90';
+                els.giiCard.sliderText.className = 'flex justify-between text-[10px] uppercase font-bold mt-3 text-indigo-200 px-1';
+            } else {
+                els.giiCard.container.className = `rounded-3xl p-8 shadow-md border-2 flex flex-col h-full transition-all-smooth relative overflow-hidden ${isBase ? 'bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200' : 'bg-gradient-to-br from-slate-50 to-white border-slate-200'}`;
+                els.giiCard.title.className = 'text-lg font-black flex items-center gap-2 text-slate-800';
+                els.giiCard.awardIcon.classList.replace('text-yellow-300', 'text-slate-400');
+                els.giiCard.awardBg.className = 'p-2 rounded-full bg-slate-100/50 backdrop-blur-sm';
+                els.giiCard.subtitle.className = 'text-sm font-bold uppercase tracking-widest mb-3 text-slate-500 opacity-80';
+                els.giiCard.total.className = 'text-2xl font-semibold opacity-60 text-slate-400';
+                els.giiCard.badge.classList.add('hidden');
+                els.giiCard.sliderLabel.className = 'block text-xs font-bold uppercase tracking-wider mb-4 text-slate-700 opacity-90';
+                els.giiCard.sliderText.className = 'flex justify-between text-[10px] uppercase font-bold mt-3 text-slate-500 opacity-70 px-1';
+            }
+
+            renderChart();
+            renderImpacts();
+        }
+
+        function updateProgress(key, val, base, target) {
+            const percent = Math.max(0, Math.min(100, ((val - base) / (target - base)) * 100));
+            els.progress[key].style.width = `${percent}%`;
+            
+            const isMet = val >= target;
+            const theme = themeClasses[key];
+            
+            // Reset classes
+            els.progress[key].className = `h-full transition-all duration-500 ease-out ${isMet ? theme.met : theme.base}`;
+            
+            if (isMet) {
+                els.targetLbls[key].querySelector('.text-slate-700').className = `text-slate-700 ${theme.text} font-black drop-shadow-sm`;
+            } else {
+                els.targetLbls[key].querySelector('.text-slate-700').className = `text-slate-700 font-bold`;
+            }
+        }
+
+        // DYNAMIC CHART RENDERING
+        function renderChart() {
+            const container = document.getElementById('chart-container');
+            const width = 800;
+            const height = 320;
+            const paddingX = 40;
+            const paddingY = 50;
+            const minYear = 2019;
+            const maxYear = 2030;
+            const minRank = 10;
+            const maxRank = 60; 
+
+            const getX = (year) => paddingX + ((year - minYear) / (maxYear - minYear)) * (width - paddingX * 2);
+            const getY = (rank) => paddingY + ((rank - minRank) / (maxRank - minRank)) * (height - paddingY * 2);
+
+            const targetData = [{ year: 2024, rank: 33, type: 'target' }];
+            const startRank = 33;
+            const endRank = state.giiRank;
+            
+            for (let y = 2025; y <= 2030; y++) {
+                const r = startRank + ((endRank - startRank) / (2030 - 2024)) * (y - 2024);
+                targetData.push({ year: y, rank: r, type: 'target' });
+            }
+
+            const createPath = (dataset) => dataset.map((p, i) => `${i === 0 ? 'M' : 'L'} ${getX(p.year)} ${getY(p.rank)}`).join(' ');
+
+            let yAxisLabels = '';
+            [10, 20, 30, 40, 50, 60].forEach(rank => {
+                yAxisLabels += `
+                    <g>
+                        <line x1="${paddingX}" y1="${getY(rank)}" x2="${width - paddingX}" y2="${getY(rank)}" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6" />
+                        <text x="${paddingX - 15}" y="${getY(rank) + 4}" text-anchor="end" class="text-xs fill-slate-400 font-bold">${rank}</text>
+                    </g>
+                `;
+            });
+
+            let xAxisHtml = '';
+            for(let y = minYear; y <= maxYear; y++) {
+                xAxisHtml += `<text x="${getX(y)}" y="${height - 15}" text-anchor="middle" class="text-xs font-extrabold fill-slate-400">${y}</text>`;
+            }
+
+            const allData = [...historyData, ...targetData.slice(1)];
+            let pointsHtml = '';
+            
+            // Define drop shadow filter for points
+            let defs = `
+                <defs>
+                    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.15" />
+                    </filter>
+                    <linearGradient id="gradHistory" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#8b5cf6" />
+                        <stop offset="100%" stop-color="#6366f1" />
+                    </linearGradient>
+                    <linearGradient id="gradTarget" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#06b6d4" />
+                        <stop offset="100%" stop-color="#0ea5e9" />
+                    </linearGradient>
+                </defs>
+            `;
+
+            allData.forEach((point) => {
+                const isTarget = point.type === 'target';
+                const boxColor = isTarget ? '#06b6d4' : '#7c3aed';
+                const strokeColor = isTarget ? 'url(#gradTarget)' : 'url(#gradHistory)';
+                const rankVal = Math.round(point.rank);
+                
+                pointsHtml += `
+                    <g class="cursor-pointer hover:opacity-90 transition-opacity">
+                        <circle cx="${getX(point.year)}" cy="${getY(point.rank)}" r="6" fill="#ffffff" stroke="${boxColor}" stroke-width="3" filter="url(#shadow)" />
+                        <rect x="${getX(point.year) - 15}" y="${getY(point.rank) - 34}" width="30" height="20" rx="6" fill="${boxColor}" shadow-sm />
+                        <text x="${getX(point.year)}" y="${getY(point.rank) - 20}" text-anchor="middle" class="text-[11px] fill-white font-black tracking-tight">${rankVal}</text>
+                    </g>
+                `;
+            });
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto">
+                    ${defs}
+                    ${yAxisLabels}
+                    <text x="15" y="${height / 2}" transform="rotate(-90 15 ${height/2})" text-anchor="middle" class="text-[10px] fill-slate-400 font-black tracking-[0.2em] uppercase">
+                         Kedudukan GII
+                    </text>
+                    ${xAxisHtml}
+                    <!-- Lines -->
+                    <path d="${createPath(historyData)}" fill="none" stroke="url(#gradHistory)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)" />
+                    <path d="${createPath(targetData)}" fill="none" stroke="url(#gradTarget)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8" class="transition-all duration-500" />
+                    <!-- Points -->
+                    ${pointsHtml}
+                </svg>
+            `;
+        }
+
+        // TRANSLATION & IMPACTS RENDER
+        function renderImpacts() {
+            const container = document.getElementById('impact-buttons');
+            container.innerHTML = '';
+            
+            [30, 25, 20].forEach(rank => {
+                const isActive = selectedImpactRank === rank;
+                const tColor = impactsData[rank].theme;
+                
+                // Active/Inactive Tailwind classes using literal mapping for safety
+                let bgClass = "bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100 hover:border-slate-300 hover:shadow-md";
+                if(isActive) {
+                    if(tColor === 'blue') bgClass = "ring-4 ring-blue-100 bg-blue-50 border-blue-500 text-blue-700 shadow-xl transform scale-105";
+                    if(tColor === 'purple') bgClass = "ring-4 ring-purple-100 bg-purple-50 border-purple-500 text-purple-700 shadow-xl transform scale-105";
+                    if(tColor === 'emerald') bgClass = "ring-4 ring-emerald-100 bg-emerald-50 border-emerald-500 text-emerald-700 shadow-xl transform scale-105";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = `px-8 py-5 rounded-2xl border-2 font-bold text-lg transition-all duration-300 flex flex-col items-center gap-1 ${bgClass}`;
+                btn.onclick = () => { handleGiiChange(rank.toString()); };
+                btn.innerHTML = `<span class="text-xs font-bold uppercase tracking-widest opacity-80">${dict[currentLang].rankPrefix}</span><span class="text-4xl font-black">${rank}</span>`;
+                container.appendChild(btn);
+            });
+
+            const card = document.getElementById('impact-detail-card');
+            const data = impactsData[selectedImpactRank];
+            
+            // Dynamic card colors
+            let cardBg = "bg-blue-50/80 border-blue-500 shadow-blue-100/50 text-blue-500";
+            if(data.theme === 'purple') cardBg = "bg-purple-50/80 border-purple-500 shadow-purple-100/50 text-purple-500";
+            if(data.theme === 'emerald') cardBg = "bg-emerald-50/80 border-emerald-500 shadow-emerald-100/50 text-emerald-500";
+            
+            card.className = `p-8 md:p-10 rounded-3xl border-l-[10px] transition-all duration-500 shadow-xl relative overflow-hidden ${cardBg}`;
+            
+            document.getElementById('impact-icon').innerText = data.icon;
+            document.getElementById('impact-icon-bg').innerText = data.icon;
+            document.getElementById('impact-detail-title').innerText = data.title[currentLang];
+            document.getElementById('txt-impactReached').innerText = dict[currentLang].impactReached;
+
+            // List rendering
+            const list = document.getElementById('impact-list');
+            list.innerHTML = data.changes.map(c => `
+                <li class="flex items-start gap-4 p-4 rounded-2xl bg-white/60 backdrop-blur-sm border border-white/50 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="p-2 rounded-xl bg-white shadow-sm shrink-0">
+                        <svg class="w-6 h-6 ${cardBg.split(' ').pop()}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <span class="text-slate-700 text-lg leading-relaxed font-medium pt-1">${c[currentLang]}</span>
+                </li>
+            `).join('');
+        }
+
+        function updateTranslations() {
+            const t = dict[currentLang];
+            document.getElementById('txt-langBtn').innerHTML = t.toggleLang;
+            document.getElementById('txt-appTitle').innerText = t.appTitle;
+            document.getElementById('txt-appSubtitle').innerText = t.appSubtitle;
+            document.getElementById('txt-bauBtn').innerText = t.bauBtn;
+            document.getElementById('txt-targetBtn').innerText = t.targetBtn;
+            document.getElementById('txt-ind5Title').innerText = t.ind5Title;
+            document.getElementById('txt-predictedRank').innerText = t.predictedRank;
+            document.getElementById('txt-targetReachedMsg').innerText = t.targetReachedMsg;
+            document.getElementById('txt-sliderLabel').innerText = t.sliderLabel;
+            document.getElementById('txt-top1').innerText = t.top1;
+            document.getElementById('txt-bauRank').innerText = t.bauRank;
+            document.getElementById('txt-weak60').innerText = t.weak60;
+            
+            document.getElementById('txt-ind1').innerText = t.ind1;
+            document.getElementById('txt-ind2').innerText = t.ind2;
+            document.getElementById('txt-ind3').innerText = t.ind3;
+            document.getElementById('txt-ind4').innerText = t.ind4;
+            
+            document.querySelectorAll('.txt-base').forEach(e => e.innerText = t.base);
+            document.querySelectorAll('.txt-target').forEach(e => e.innerText = t.target);
+
+            document.getElementById('txt-chartTitle').innerText = t.chartTitle;
+            document.getElementById('txt-chartLegendHistory').innerText = t.chartLegendHistory;
+            document.getElementById('txt-chartLegendTarget').innerText = t.chartLegendTarget;
+            
+            document.getElementById('txt-impactTitle').innerText = t.impactTitle;
+            document.getElementById('txt-impactSubtitle').innerText = t.impactSubtitle;
+
+            renderImpacts();
+            renderChart();
+        }
+
+        // --- 5. EVENT LISTENERS ---
+        ['gerd', 'berd', 'expDev', 'patents'].forEach(key => {
+            els.sliders[key].addEventListener('input', (e) => handleInputChange(key, e.target.value));
+            els.numInputs[key].addEventListener('input', (e) => handleInputChange(key, e.target.value));
+        });
+
+        els.sliders.gii.addEventListener('input', (e) => handleGiiChange(e.target.value));
+        els.numInputs.gii.addEventListener('input', (e) => handleGiiChange(e.target.value));
+
+        document.getElementById('btn-bau').addEventListener('click', () => { state = { ...BASELINE }; updateUI(); });
+        document.getElementById('btn-target').addEventListener('click', () => { state = { ...TARGET }; updateUI(); });
+        
+        document.getElementById('btn-lang').addEventListener('click', () => {
+            currentLang = currentLang === 'ms' ? 'en' : 'ms';
+            updateTranslations();
+        });
+
+        // --- 6. INITIALIZE ---
+        updateUI();
+        updateTranslations();
+
+    </script>
+</body>
+</html>
